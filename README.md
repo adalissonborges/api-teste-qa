@@ -1,5 +1,7 @@
 # API de Teste — QA
 
+![Testes](https://github.com/adalissonborges/api-teste-qa/actions/workflows/testes.yml/badge.svg)
+
 API REST simples de usuários, feita para estudar e praticar testes de API.
 Python puro, sem dependências: não precisa instalar nada.
 

@@ -2,27 +2,15 @@
 """Testes automatizados da API (pytest). Suba a API antes: python3 api.py
 Rodar:  python3 -m pytest test_api.py -v   (ou: python3 test_api.py)
 """
-import json
-import urllib.request
-import urllib.error
+import requests
 
 BASE = "http://localhost:8000"
 
 
 def req(metodo, rota, dados=None):
-    r = urllib.request.Request(
-        BASE + rota,
-        method=metodo,
-        data=json.dumps(dados).encode() if dados else None,
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with urllib.request.urlopen(r) as resp:
-            corpo = resp.read().decode()
-            return resp.status, json.loads(corpo) if corpo else None
-    except urllib.error.HTTPError as e:
-        corpo = e.read().decode()
-        return e.code, json.loads(corpo) if corpo else None
+    resp = requests.request(metodo, BASE + rota, json=dados, timeout=5)
+    corpo = resp.json() if resp.content else None
+    return resp.status_code, corpo
 
 
 def test_health():
